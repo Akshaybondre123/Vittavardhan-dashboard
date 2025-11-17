@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* Pure white background */
+    --foreground: 240 10% 3.9%; /* Dark text for contrast */
+
+    --card: 0 0% 100%; /* Pure white cards (default for most cards) */
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* Primary blue from image */
+    --primary: 217 91.2% 59.8%; /* Vibrant blue, close to #2176FF */
+    --primary-foreground: 0 0% 98%; /* White text on primary */
+
+    --secondary: 220 14.3% 97%; /* Very light gray for subtle elements */
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 220 14.3% 97%; /* Very light gray for muted backgrounds */
+    --muted-foreground: 240 3.8% 46.1%; /* Muted text */
+
+    --accent: 220 14.3% 97%; /* Very light gray for accent backgrounds */
+    --accent-foreground: 240 5.9% 10%;
+
+    --destructive: 350 78% 63%; /* Red for destructive actions */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%; /* Light gray border */
+    --input: 220 13% 91%; /* Light gray input border */
+    --ring: 217 91.2% 59.8%; /* Primary blue for focus rings */
+
+    --radius: 0.5rem;
+
+    /* Sidebar colors - adjusted for light theme */
+    --sidebar-background: 0 0% 100%; /* White sidebar background */
+    --sidebar-foreground: 240 5.3% 26.1%; /* Dark text */
+    --sidebar-primary: 217 91.2% 59.8%; /* Primary blue for active items */
+    --sidebar-primary-foreground: 0 0% 98%; /* White text on active items */
+    --sidebar-accent: 220 14.3% 95.9%; /* Light gray for hover/accent */
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom badge colors based on image */
+    --badge-pending: 45 93% 47%; /* Yellow, close to #FFC107 */
+    --badge-pending-foreground: 0 0% 100%;
+    --badge-approved: 120 73% 63%; /* Green, close to #90EE90 */
+    --badge-approved-foreground: 0 0% 100%;
+    --badge-rejected: 350 78% 63%; /* Red, same as destructive */
+    --badge-rejected-foreground: 0 0% 100%;
+
+    /* New color for alternating table rows */
+    --table-row-blue: 210 20% 95%; /* A very light, desaturated blue */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
