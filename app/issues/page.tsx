@@ -103,7 +103,7 @@ export default function IssuesPage() {
     try {
       setRefreshing(true)
       const response = await fetch(`https://buyer.vittavardhan.com/issues`)
-      
+
       if (response.ok) {
         const data: ApiResponse = await response.json()
         setIssues(data.issues || [])
@@ -159,7 +159,7 @@ export default function IssuesPage() {
 
   // Filter issues based on search term and status
   const filteredIssues = issues.filter(issue => {
-    const matchesSearch = 
+    const matchesSearch =
       issue.short_desc.toLowerCase().includes(searchTerm.toLowerCase()) ||
       issue.long_desc.toLowerCase().includes(searchTerm.toLowerCase()) ||
       issue.complainant_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -251,9 +251,9 @@ export default function IssuesPage() {
               />
             </div>
           </div>
-          <Button 
-            variant="outline" 
-            size="sm" 
+          <Button
+            variant="outline"
+            size="sm"
             onClick={() => fetchIssues()}
             disabled={refreshing}
             className="gap-1"
@@ -295,6 +295,9 @@ export default function IssuesPage() {
               <span className="text-sm text-muted-foreground">
                 {filteredIssues.length} issue{filteredIssues.length !== 1 ? 's' : ''}
               </span>
+              <Button asChild>
+                <Link href="/issues/create">Create Issue</Link>
+              </Button>
             </div>
           </div>
 
@@ -326,14 +329,14 @@ export default function IssuesPage() {
                     {searchTerm || statusFilter !== "ALL" ? 'No matching issues found' : 'No issues found'}
                   </h3>
                   <p className="text-sm text-muted-foreground mt-2">
-                    {searchTerm || statusFilter !== "ALL" 
-                      ? 'Try adjusting your search or filter criteria' 
+                    {searchTerm || statusFilter !== "ALL"
+                      ? 'Try adjusting your search or filter criteria'
                       : 'No customer issues have been reported yet'
                     }
                   </p>
                   {(searchTerm || statusFilter !== "ALL") && (
-                    <Button 
-                      variant="outline" 
+                    <Button
+                      variant="outline"
                       className="mt-4"
                       onClick={() => {
                         setSearchTerm("")
@@ -437,8 +440,8 @@ export default function IssuesPage() {
                               </Link>
                             </Button>
                             {issue.status !== 'CLOSED' && (
-                              <Button 
-                                variant="ghost" 
+                              <Button
+                                variant="ghost"
                                 size="icon"
                                 onClick={() => {
                                   setClosingIssue(issue)
@@ -465,13 +468,13 @@ export default function IssuesPage() {
               <AlertDialogHeader>
                 <AlertDialogTitle>Close Issue</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Are you sure you want to close issue <strong>{closingIssue?.issue_id}</strong>? 
+                  Are you sure you want to close issue <strong>{closingIssue?.issue_id}</strong>?
                   This action cannot be undone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel disabled={closeLoading}>Cancel</AlertDialogCancel>
-                <AlertDialogAction 
+                <AlertDialogAction
                   onClick={closeIssue}
                   disabled={closeLoading}
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
